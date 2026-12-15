@@ -25,20 +25,23 @@ declare module '@apiverve/earnings' {
 
 
   interface EarningsReportData {
-      ticker:        null | string;
-      company:       null | string;
-      cik:           null | string;
-      fiscalYear:    number | null;
-      fiscalQuarter: number | null;
-      filingType:    null | string;
-      filingDate:    Date | null;
-      periodEnd:     Date | null;
-      income:        { [key: string]: number | null };
-      balance:       { [key: string]: number | null };
-      cashFlow:      CashFlow;
-      dividends:     null;
-      lastUpdated:   Date | null;
-      metrics:       Metrics;
+      ticker:         null | string;
+      company:        null | string;
+      cik:            null | string;
+      fiscalYear:     number | null;
+      fiscalQuarter:  number | null;
+      filingType:     null | string;
+      filingDate:     Date | null;
+      periodEnd:      Date | null;
+      income:         Income;
+      balance:        { [key: string]: number | null };
+      cashFlow:       CashFlow;
+      cashFlowPeriod: null | string;
+      fourthQuarter:  null;
+      dividends:      null;
+      lastUpdated:    Date | null;
+      periodType:     null | string;
+      metrics:        Metrics;
   }
   
   interface CashFlow {
@@ -49,6 +52,27 @@ declare module '@apiverve/earnings' {
       financingCashFlow:   number | null;
       dividendsPaid:       null;
       shareRepurchases:    number | null;
+  }
+  
+  interface Income {
+      revenue:                number | null;
+      costOfRevenue:          number | null;
+      grossProfit:            number | null;
+      operatingIncome:        number | null;
+      netIncome:              number | null;
+      eps:                    number | null;
+      epsBasic:               number | null;
+      sharesOutstanding:      number | null;
+      sharesOutstandingBasic: number | null;
+      researchAndDevelopment: null;
+      sellingAndMarketing:    number | null;
+      sellingGeneralAndAdmin: null;
+      generalAndAdmin:        number | null;
+      interestExpense:        null;
+      incomeTax:              number | null;
+      depreciation:           number | null;
+      stockBasedCompensation: number | null;
+      grossProfitDerived:     boolean | null;
   }
   
   interface Metrics {
