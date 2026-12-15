@@ -57,7 +57,7 @@ namespace APIVerve.API.EarningsReport
         public DateTimeOffset? PeriodEnd { get; set; }
 
         [JsonProperty("income")]
-        public Dictionary<string, double?> Income { get; set; }
+        public Income Income { get; set; }
 
         [JsonProperty("balance")]
         public Dictionary<string, long?> Balance { get; set; }
@@ -65,11 +65,20 @@ namespace APIVerve.API.EarningsReport
         [JsonProperty("cashFlow")]
         public CashFlow CashFlow { get; set; }
 
+        [JsonProperty("cashFlowPeriod")]
+        public string CashFlowPeriod { get; set; }
+
+        [JsonProperty("fourthQuarter")]
+        public object FourthQuarter { get; set; }
+
         [JsonProperty("dividends")]
         public object Dividends { get; set; }
 
         [JsonProperty("lastUpdated")]
         public DateTimeOffset? LastUpdated { get; set; }
+
+        [JsonProperty("periodType")]
+        public string PeriodType { get; set; }
 
         [JsonProperty("metrics")]
         public Metrics Metrics { get; set; }
@@ -97,6 +106,63 @@ namespace APIVerve.API.EarningsReport
 
         [JsonProperty("shareRepurchases")]
         public long? ShareRepurchases { get; set; }
+    }
+
+    public partial class Income
+    {
+        [JsonProperty("revenue")]
+        public long? Revenue { get; set; }
+
+        [JsonProperty("costOfRevenue")]
+        public long? CostOfRevenue { get; set; }
+
+        [JsonProperty("grossProfit")]
+        public long? GrossProfit { get; set; }
+
+        [JsonProperty("operatingIncome")]
+        public long? OperatingIncome { get; set; }
+
+        [JsonProperty("netIncome")]
+        public long? NetIncome { get; set; }
+
+        [JsonProperty("eps")]
+        public double? Eps { get; set; }
+
+        [JsonProperty("epsBasic")]
+        public double? EpsBasic { get; set; }
+
+        [JsonProperty("sharesOutstanding")]
+        public long? SharesOutstanding { get; set; }
+
+        [JsonProperty("sharesOutstandingBasic")]
+        public long? SharesOutstandingBasic { get; set; }
+
+        [JsonProperty("researchAndDevelopment")]
+        public object ResearchAndDevelopment { get; set; }
+
+        [JsonProperty("sellingAndMarketing")]
+        public long? SellingAndMarketing { get; set; }
+
+        [JsonProperty("sellingGeneralAndAdmin")]
+        public object SellingGeneralAndAdmin { get; set; }
+
+        [JsonProperty("generalAndAdmin")]
+        public long? GeneralAndAdmin { get; set; }
+
+        [JsonProperty("interestExpense")]
+        public object InterestExpense { get; set; }
+
+        [JsonProperty("incomeTax")]
+        public long? IncomeTax { get; set; }
+
+        [JsonProperty("depreciation")]
+        public long? Depreciation { get; set; }
+
+        [JsonProperty("stockBasedCompensation")]
+        public long? StockBasedCompensation { get; set; }
+
+        [JsonProperty("grossProfitDerived")]
+        public bool? GrossProfitDerived { get; set; }
     }
 
     public partial class Metrics
