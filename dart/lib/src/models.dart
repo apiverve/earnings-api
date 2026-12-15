@@ -67,8 +67,11 @@ class EarningsData {
   EarningsDataIncome? income;
   EarningsDataBalance? balance;
   EarningsDataCashflow? cashFlow;
+  String? cashFlowPeriod;
+  dynamic fourthQuarter;
   dynamic dividends;
   String? lastUpdated;
+  String? periodType;
   EarningsDataMetrics? metrics;
 
   EarningsData({
@@ -83,8 +86,11 @@ class EarningsData {
     this.income,
     this.balance,
     this.cashFlow,
+    this.cashFlowPeriod,
+    this.fourthQuarter,
     this.dividends,
     this.lastUpdated,
+    this.periodType,
     this.metrics,
   });
 
@@ -100,8 +106,11 @@ class EarningsData {
       income: json['income'] != null ? EarningsDataIncome.fromJson(json['income']) : null,
       balance: json['balance'] != null ? EarningsDataBalance.fromJson(json['balance']) : null,
       cashFlow: json['cashFlow'] != null ? EarningsDataCashflow.fromJson(json['cashFlow']) : null,
+      cashFlowPeriod: json['cashFlowPeriod'],
+      fourthQuarter: json['fourthQuarter'],
       dividends: json['dividends'],
       lastUpdated: json['lastUpdated'],
+      periodType: json['periodType'],
       metrics: json['metrics'] != null ? EarningsDataMetrics.fromJson(json['metrics']) : null,
     );
 }
@@ -124,6 +133,7 @@ class EarningsDataIncome {
   num? incomeTax;
   num? depreciation;
   num? stockBasedCompensation;
+  bool? grossProfitDerived;
 
   EarningsDataIncome({
     this.revenue,
@@ -143,6 +153,7 @@ class EarningsDataIncome {
     this.incomeTax,
     this.depreciation,
     this.stockBasedCompensation,
+    this.grossProfitDerived,
   });
 
   factory EarningsDataIncome.fromJson(Map<String, dynamic> json) => EarningsDataIncome(
@@ -163,6 +174,7 @@ class EarningsDataIncome {
       incomeTax: json['incomeTax'],
       depreciation: json['depreciation'],
       stockBasedCompensation: json['stockBasedCompensation'],
+      grossProfitDerived: json['grossProfitDerived'],
     );
 }
 
